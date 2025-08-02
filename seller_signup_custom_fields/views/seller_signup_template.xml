@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="mp_seller_signup_inherit" inherit_id="odoo_marketplace.mp_seller_signup" name="Seller Signup Extra Fields">
+        <xpath expr="//form" position="attributes">
+            <attribute name="enctype">multipart/form-data</attribute>
+        </xpath>
+        <xpath expr="//div[@id='mp_seller_details']" position="inside">
+            <diAv class="mb-3">
+                <label for="x_vat_number" class="control-label">VAT Number</label>
+                <input type="text" name="x_vat_number" id="x_vat_number" class="form-control" placeholder="Enter VAT Number"/>
+            </diAv>
+            <div class="mb-3">
+                <label for="x_vat_document">Upload VAT Document</label>
+                <input type="file" name="x_vat_document" class="form-control"/>
+            </div>
+            <div class="mb-3">
+                <label for="x_registration_number" class="control-label">Registration Number</label>
+                <input type="text" name="x_registration_number" id="x_registration_number" class="form-control" placeholder="Enter Registration Number"/>
+            </div>
+            <div class="mb-3">
+                <label for="x_license_number" class="control-label">License Number</label>
+                <input type="text" name="x_license_number" id="x_license_number" class="form-control" placeholder="Enter License Number"/>
+            </div>
+            <div class="mb-3">
+                <label for="x_unity_number" class="control-label">Unity Number</label>
+                <input type="text" name="x_unity_number" id="x_unity_number" class="form-control" placeholder="Enter Unity Number"/>
+            </div>
+        </xpath>
+    </template>
+<!--    <template id="mp_seller_signup_inherit" inherit_id="odoo_marketplace.mp_seller_signup" name="Seller Signup Extra Fields">-->
+<!--    <xpath expr="//div[@id='mp_seller_details']" position="inside">-->
+
+<!--        <div class="mb-3">-->
+<!--            <label for="x_vat_number" class="control-label">VAT Number</label>-->
+<!--            <input type="text" name="x_vat_number" id="x_vat_number" class="form-control" placeholder="Enter VAT Number"/>-->
+<!--        </div>-->
+<!--        <div class="mb-3">-->
+<!--            <label for="vat_document" class="control-label">Upload VAT Document</label>-->
+<!--            <input type="file" name="vat_document" id="vat_document" class="form-control"/>-->
+<!--        </div>-->
+
+<!--        <div class="mb-3">-->
+<!--            <label for="x_registration_number" class="control-label">Registration Number</label>-->
+<!--            <input type="text" name="x_registration_number" id="x_registration_number" class="form-control" placeholder="Enter Registration Number"/>-->
+<!--        </div>-->
+<!--        <div class="mb-3">-->
+<!--            <label for="registration_document" class="control-label">Upload Registration Document</label>-->
+<!--            <input type="file" name="registration_document" id="registration_document" class="form-control"/>-->
+<!--        </div>-->
+
+<!--        <div class="mb-3">-->
+<!--            <label for="x_license_number" class="control-label">License Number</label>-->
+<!--            <input type="text" name="x_license_number" id="x_license_number" class="form-control" placeholder="Enter License Number"/>-->
+<!--        </div>-->
+<!--        <div class="mb-3">-->
+<!--            <label for="license_document" class="control-label">Upload License Document</label>-->
+<!--            <input type="file" name="license_document" id="license_document" class="form-control"/>-->
+<!--        </div>-->
+
+<!--        <div class="mb-3">-->
+<!--            <label for="x_unity_number" class="control-label">Unity Number</label>-->
+<!--            <input type="text" name="x_unity_number" id="x_unity_number" class="form-control" placeholder="Enter Unity Number"/>-->
+<!--        </div>-->
+
+<!--    </xpath>-->
+<!--</template>-->
+
+
+</odoo>
+

@@ -1,0 +1,14 @@
+<odoo>
+    <record id="view_partner_form_inherited_donor" model="ir.ui.view">
+        <field name="name">res.partner.form.inherited.donor</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@class='oe_title mb24']" position="after">
+<!--                <group>-->
+<!--                    <field name="is_book_donor"/>-->
+<!--                </group>-->
+            </xpath>
+        </field>
+    </record>
+</odoo>

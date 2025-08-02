@@ -1,0 +1,21 @@
+<odoo>
+  <data>
+
+  <record id="inherit_wk_seller_product_order_line_form_view" model="ir.ui.view">
+  <field name="name">sale.order.line.inherit.commission.tab</field>
+  <field name="model">sale.order.line</field>
+  <field name="inherit_id" ref="odoo_marketplace.wk_seller_product_order_line_form_view"/>
+  <field name="arch" type="xml">
+
+    <!-- Insert the field after product_id -->
+     <xpath expr="//field[@name='product_id']" position="after">
+      <field name="commission_move_id"
+             context="{'form_view_ref': 'account.view_move_form'}"
+             options="{'no_create': True, 'no_open': False}"/>
+    </xpath>
+
+  </field>
+</record>
+
+  </data>
+</odoo>

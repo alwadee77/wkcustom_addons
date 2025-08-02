@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+
+
+<!--  <template id="seller_button_snippet" name="Seller Button Snippet">-->
+<!--    <div class="col-lg-8 s_media_list_body">-->
+<!--        <h3>Media heading</h3>-->
+<!--        <p>Use this snippet to build various types of components...</p>-->
+
+<!--        &lt;!&ndash; Your new button &ndash;&gt;-->
+<!--        <a href="/seller/signup" class="btn btn-primary mt-2">-->
+<!--            Register as Seller <i class="fa fa-user-plus ms-1"></i>-->
+<!--        </a>-->
+<!--    </div>-->
+    <template id="seller_register_homepage" inherit_id="website.homepage" name="Add Seller Button to Homepage">
+    <xpath expr="//div[@id='wrap']" position="inside">
+      <section class="seller-register py-5 text-center">
+        <div class="container">
+          <h2 class="mb-3">هل أنت بائع؟</h2>
+          <a href="/seller/signup" class="btn btn-primary btn-lg">
+            سجّل كبائع <i class="fa fa-user-plus ms-1"></i>
+          </a>
+        </div>
+      </section>
+    </xpath>
+  </template>
+
+<!--  <template id="seller_registration_snippet" name="Seller Registration Snippet">-->
+<!--    <section class="seller-register py-5 bg-white text-center">-->
+<!--      <div class="container">-->
+<!--        <h2 class="mb-3">هل أنت بائع؟</h2>-->
+<!--        <a href="/seller/register" class="btn btn-primary btn-lg">-->
+<!--          سجّل كبائع-->
+<!--        </a>-->
+<!--      </div>-->
+<!--    </section>-->
+<!--  </template>-->
+</odoo>
+

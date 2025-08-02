@@ -1,0 +1,24 @@
+<odoo>
+    <!-- Main Marketplace Menu -->
+    <menuitem id="marketplace_main_menu" name="Marketplace" sequence="10"/>
+
+    <!-- Sellers Submenu -->
+    <menuitem id="marketplace_sellers_menu" name="Sellers" parent="marketplace_main_menu" sequence="1"/>
+    <menuitem id="menu_sellers" name="Sellers" parent="marketplace_sellers_menu"/>
+    <menuitem id="menu_customer_query" name="Customer Queries" parent="marketplace_sellers_menu"/>
+    <menuitem id="menu_seller_query" name="Seller Queries" parent="marketplace_sellers_menu"/>
+
+    <!-- Sales Submenu -->
+    <menuitem id="marketplace_sales_menu" name="Sales" parent="marketplace_main_menu" sequence="2"/>
+    <menuitem id="menu_orders" name="Orders" parent="marketplace_sales_menu"/>
+    <menuitem id="menu_request_payment" name="Request of Payments" parent="marketplace_sales_menu"/>
+    <menuitem id="menu_seller_payment" name="Seller Payments" parent="marketplace_sales_menu"/>
+
+    <!-- Catalog Submenu -->
+    <menuitem id="marketplace_catalog_menu" name="Catalog" parent="marketplace_main_menu" sequence="3"/>
+    <menuitem id="menu_products" name="Products" parent="marketplace_catalog_menu"/>
+
+    <!-- Inventory Submenu -->
+    <menuitem id="marketplace_inventory_menu" name="Inventory" parent="marketplace_main_menu" sequence="4"/>
+    <menuitem id="menu_delivery_orders" name="Delivery Orders" parent="marketplace_inventory_menu"/>
+</odoo>

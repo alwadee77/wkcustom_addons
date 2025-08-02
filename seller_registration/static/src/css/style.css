@@ -1,0 +1,13 @@
+/* static/src/css/style.css */
+.hero-slider img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+.card {
+  border: none;
+  transition: transform 0.3s;
+}
+.card:hover {
+  transform: scale(1.05);
+}

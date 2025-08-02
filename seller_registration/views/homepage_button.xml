@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <template id="seller_register_homepage" inherit_id="website.homepage" name="Add Seller Button to Homepage">
+    <!-- Inject inside the main wrap container -->
+    <xpath expr="//div[@id='wrap']" position="inside">
+      <section class="seller-register-section py-5 bg-light text-center">
+        <div class="container">
+          <h2 class="mb-3">هل أنت بائع؟</h2>
+          <a href="/seller/signup" class="btn btn-primary btn-lg">
+            سجّل كبائع <i class="fa fa-user-plus ms-1"></i>
+          </a>
+        </div>
+      </section>
+    </xpath>
+  </template>
+</odoo>

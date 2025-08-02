@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <data>
+
+    <record id="inherit_form_inherit_marketplace" model="ir.ui.view">
+      <field name="name">res.config.inherit.marketplace</field>
+      <field name="model">res.config.settings</field>
+      <field name="inherit_id" ref="odoo_marketplace.res_config_settings_view_form"/>
+      <field name="arch" type="xml">
+
+        <!-- Target the commission box to add the new fields after -->
+        <xpath expr="//page[@name='config_payment_terms']//field[@name='mp_commission']" position="after">
+
+          <div class="col-12 col-lg-6 o_setting_box" title="If system.">
+            <div class="o_setting_left_pane"/>
+            <div class="o_setting_right_pane">
+              <label for="mp_commission_journal_id" string="Commission Journal"/>
+              <div class="text-muted">
+               Journal for commission Entries
+              </div>
+              <div class="text-muted">
+                <field name="mp_commission_journal_id" options="{'no_create_edit': True, 'no_create': True, 'no_open': True}" class="oe_inline" help="If system has recorded." required="1"/>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-6 o_setting_box" title="If system.">
+            <div class="o_setting_left_pane"/>
+            <div class="o_setting_right_pane">
+              <label for="mp_comm_income_account_id" string="Income Account"/>
+              <div class="text-muted">
+               Commission Income Account
+              </div>
+              <div class="text-muted">
+                <field name="mp_comm_income_account_id" options="{'no_create_edit': True, 'no_create': True, 'no_open': True}" class="oe_inline" help="If system has recorded." required="1"/>
+              </div>
+            </div>
+          </div>
+
+<!--          <div class="col-12 col-lg-6 o_setting_box">-->
+<!--            <div class="o_setting_left_pane">-->
+<!--              <field name="mp_comm_income_account_id"/>-->
+<!--            </div>-->
+<!--            <div class="o_setting_right_pane">-->
+<!--              <label for="mp_comm_income_account_id" string="Income Account"/>-->
+<!--              <div class="text-muted">-->
+<!--                Account to credit when commission is earned.-->
+<!--              </div>-->
+<!--            </div>-->
+<!--          </div>-->
+
+           <div class="col-12 col-lg-6 o_setting_box" title="If system.">
+            <div class="o_setting_left_pane"/>
+            <div class="o_setting_right_pane">
+              <label for="mp_receivable_account_id" string="Seller Account"/>
+              <div class="text-muted">
+               the Seller Deserve Account
+              </div>
+              <div class="text-muted">
+                <field name="mp_receivable_account_id" options="{'no_create_edit': True, 'no_create': True, 'no_open': True}" class="oe_inline" help="If system has recorded." required="1"/>
+              </div>
+            </div>
+          </div>
+
+<!--          <div class="col-12 col-lg-6 o_setting_box">-->
+<!--            <div class="o_setting_left_pane">-->
+<!--              <field name="mp_receivable_account_id"/>-->
+<!--            </div>-->
+<!--            <div class="o_setting_right_pane">-->
+<!--              <label for="mp_receivable_account_id" string="Receivable Account"/>-->
+<!--              <div class="text-muted">-->
+<!--                Account to debit when commission is earned.-->
+<!--              </div>-->
+<!--            </div>-->
+<!--          </div>-->
+
+        </xpath>
+      </field>
+    </record>
+
+  </data>
+</odoo>

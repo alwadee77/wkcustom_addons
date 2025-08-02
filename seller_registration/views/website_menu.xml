@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <template id="add_seller_nav_link" inherit_id="website.layout" name="Add Become a Seller to Navbar">
+    <xpath expr="//header//ul[contains(@class, 'navbar-nav')]" position="inside">
+      <li class="nav-item">
+        <a class="nav-link" href="/seller/signup">Become a Seller</a>
+      </li>
+    </xpath>
+  </template>
+</odoo>

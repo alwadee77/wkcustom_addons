@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--<odoo>-->
+<!--    <template id="mp_seller_signup_inherit" inherit_id="odoo_marketplace.mp_seller_signup" name="Seller Signup Extra Fields">-->
+<!--        <xpath expr="//form" position="attributes">-->
+<!--            <attribute name="enctype">multipart/form-data</attribute>-->
+<!--        </xpath>-->
+<!--        <xpath expr="//div[@id='mp_seller_details']" position="inside">-->
+<!--            <div class="mb-3">-->
+<!--                <label for="vat_number" class="control-label">VAT Number</label>-->
+<!--                <input type="text" name="vat_number" id="vat_number" class="form-control" placeholder="Enter VAT Number"/>-->
+<!--            </div>-->
+<!--            <div class="mb-3">-->
+<!--                <label for="vat_document" class="control-label">Upload VAT Document</label>-->
+<!--                <input type="file" name="vat_document" id="vat_document" class="form-control"/>-->
+<!--            </div>-->
+<!--        <div class="mb-3">-->
+<!--                <label for="regist_number" class="control-label">Registration Number</label>-->
+<!--                <input type="text" name="regist_number" id="x_registration_number" class="form-control" placeholder="Enter Registration Number"/>-->
+<!--            </div>-->
+<!--            <div class="mb-3">-->
+<!--                <label for="regist_document" class="control-label">Upload Registration Document</label>-->
+<!--                <input type="file" name="regist_document" id="regist_document" class="form-control"/>-->
+<!--            </div>-->
+<!--        <div class="mb-3">-->
+<!--                <label for="tax_number" class="control-label">Unity Number</label>-->
+<!--                <input type="text" name="tax_number" id="tax_number" class="form-control" placeholder="Enter Unity Number"/>-->
+<!--            </div>-->
+<!--            <div class="mb-3">-->
+<!--                <label for="tax_document" class="control-label">Upload Unity Document</label>-->
+<!--                <input type="file" name="tax_document" id="tax_document" class="form-control"/>-->
+<!--            </div>-->
+<!--        </xpath>-->
+<!--    </template>-->
+<!--</odoo>-->
+<odoo>
+  <template id="mp_seller_signup_inherit" inherit_id="odoo_marketplace.mp_seller_signup" name="Seller Signup Full Override">
+
+    <!-- Make sure form supports file upload -->
+    <xpath expr="//form" position="attributes">
+      <attribute name="enctype">multipart/form-data</attribute>
+    </xpath>
+
+    <!-- Override the whole seller details div -->
+    <xpath expr="//div[@id='mp_seller_details']" position="replace">
+      <div id="mp_seller_details" class="row g-3">
+
+        <!-- Column 1: Email, Password, Country -->
+        <div class="col-md-4">
+<!--          <div class="mb-3">-->
+<!--            <label for="email" class="form-label">Email</label>-->
+<!--            <input type="email" name="email" id="email" required="1" class="form-control"/>-->
+<!--          </div>-->
+<!--          <div class="mb-3">-->
+<!--            <label for="password" class="form-label">Password</label>-->
+<!--            <input type="password" name="password" id="password" required="1" class="form-control"/>-->
+<!--          </div>-->
+          <div class="mb-3">
+            <label for="country_id" class="form-label">Country</label>
+            <select name="country_id" id="country_id" class="form-control" required="1">
+              <t t-foreach="countries or []" t-as="country">
+                <option t-att-value="country.id" t-att-selected="'selected' if country.id == country_id else None">
+                  <t t-esc="country.name"/>
+                </option>
+              </t>
+            </select>
+          </div>
+        </div>
+
+        <!-- Column 2: VAT, Registration, Unity Numbers -->
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label for="vat_number" class="form-label">VAT Number</label>
+            <input type="text" name="vat_number" id="vat_number" class="form-control" placeholder="Enter VAT Number"/>
+          </div>
+          <div class="mb-3">
+            <label for="regist_number" class="form-label">Reg Number</label>
+            <input type="text" name="regist_number" id="regist_number" class="form-control" placeholder="Enter Registration Number"/>
+          </div>
+          <div class="mb-3">
+            <label for="tax_number" class="form-label">Unity Number</label>
+            <input type="text" name="tax_number" id="tax_number" class="form-control" placeholder="Enter Unity Number"/>
+          </div>
+        </div>
+
+        <!-- Column 3: File Uploads -->
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label for="vat_document" class="form-label"> Document</label>
+            <input type="file" name="vat_document" id="vat_document" class="form-control"/>
+          </div>
+          <div class="mb-3">
+            <label for="regist_document" class="form-label"> Document</label>
+            <input type="file" name="regist_document" id="regist_document" class="form-control"/>
+          </div>
+          <div class="mb-3">
+            <label for="tax_document" class="form-label">Document</label>
+            <input type="file" name="tax_document" id="tax_document" class="form-control"/>
+          </div>
+        </div>
+
+      </div>
+    </xpath>
+
+  </template>
+</odoo>

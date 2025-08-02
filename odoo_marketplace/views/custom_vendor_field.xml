@@ -1,0 +1,23 @@
+<odoo>
+    <record id="view_seller_form_custom_fields" model="ir.ui.view">
+        <field name="name">res.partner.seller.form.inherit.custom.fields</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="odoo_marketplace.wk_seller_form_view"/> <!-- Replace with actual module name -->
+        <field name="arch" type="xml">
+            <!-- Target the second <group> (which contains phone, mobile, etc.) and insert *after* it -->
+            <xpath expr="//form/sheet/group[2]" position="after">
+                <group string="Custom Seller Fields">
+                    <field name="vat_number"/>
+                    <field name="tax_number"/>
+                    <field name="regist_number"/>
+                    <group string="VAT Document" col="2">
+                        <field name="vat_document_filename"/>
+                        <field name="vat_document" widget="binary"/>
+                    </group>
+
+                </group>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>
