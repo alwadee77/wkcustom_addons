@@ -19,6 +19,7 @@ from odoo import models, fields, api, _
 from odoo.exceptions import AccessError
 import odoo.service.model as service_model
 import logging
+from odoo.tools.safe_eval import safe_eval
 _logger = logging.getLogger(__name__)
 
 SELLER_DOMAIN_STRING = "get_marketplace_seller_id()"
@@ -36,7 +37,7 @@ class IrActionWindow(models.Model):
             for r in res:
                 mp_dynamic_domain = r.get("domain", [])
                 if mp_dynamic_domain and SELLER_DOMAIN_STRING in mp_dynamic_domain:
-                    domain_list = eval(mp_dynamic_domain)
+                    domain_list = safe_eval(mp_dynamic_domain) if isinstance(mp_dynamic_domain, str) else list(mp_dynamic_domain)
                     list_of_index = [index for index, mp_tuple in enumerate(domain_list) if SELLER_DOMAIN_STRING in str(mp_tuple[2])]
                     updated_domain = ""
                     if obj_user.has_group('odoo_marketplace.marketplace_officer_group'):

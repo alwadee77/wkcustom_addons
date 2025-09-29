@@ -58,6 +58,17 @@ class FbmSaleOrderReportEpt(models.Model):
     mismatch_details = fields.Boolean(compute="_compute_mismatch_details", string="Mismatch Details",
                                       help='True if mismatch_details found in log lines')
 
+    @staticmethod
+    def _parse_bool(value):
+        """Safely parse truthy/falsey strings into booleans.
+        Accepts variants like 'true', 't', '1', 'yes', case-insensitive.
+        """
+        if isinstance(value, bool):
+            return value
+        if value is None:
+            return False
+        return str(value).strip().lower() in ('true', 't', '1', 'yes', 'y')
+
     def _compute_mismatch_details(self):
         """
         Set the boolean field mismatch_details as True if found any mismatch details in log lines
@@ -336,8 +347,9 @@ class FbmSaleOrderReportEpt(models.Model):
             if order:
                 order_skip_list.append((amz_ref, instance.id))
                 if not order.buyer_requested_cancellation:
-                    order.buyer_requested_cancellation = eval(row.get('is-buyer-requested-cancellation',
-                                                                      'false').capitalize())
+                    order.buyer_requested_cancellation = self._parse_bool(
+                        row.get('is-buyer-requested-cancellation', 'false')
+                    )
                 continue
             order_dict = self.prepare_order_dict(order_dict, amz_ref, instance.id, row, business_prime_dict)
         self.process_fbm_unshipped_order_dict(order_dict, business_prime_dict)
@@ -546,7 +558,9 @@ class FbmSaleOrderReportEpt(models.Model):
             'ship-promotion-discount': abs(float(row.get('ship-promotion-discount', 0.0))),
             'sales-channel': row.get('sales-channel', ''),
             'ship-service-level': row.get('ship-service-level', ''),
-            'buyer_requested_cancellation': eval(row.get('is-buyer-requested-cancellation', 'false').capitalize())
+            'buyer_requested_cancellation': self._parse_bool(
+                row.get('is-buyer-requested-cancellation', 'false')
+            )
             }
 
         if order_dict.get((amz_ref, instance_id), False):
