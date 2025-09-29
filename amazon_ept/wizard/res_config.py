@@ -11,6 +11,7 @@ from odoo import SUPERUSER_ID
 from odoo import models, fields, api, _
 from odoo.addons.iap.tools import iap_tools
 from odoo.exceptions import UserError
+from odoo.tools.safe_eval import safe_eval
 from odoo.http import request
 from markupsafe import Markup
 
@@ -130,7 +131,12 @@ class AmazonConfigSettings(models.TransientModel):
         """
         action = self.env.ref('amazon_ept.res_config_action_amazon_marketplace', False)
         result = action.read()[0] if action else {}
-        ctx = result.get('context', {}) and eval(result.get('context', {}))
+        ctx = result.get('context', {}) or {}
+        if isinstance(ctx, str):
+            try:
+                ctx = safe_eval(ctx)
+            except Exception:
+                ctx = {}
         active_seller = request.session['amz_seller_id']
         if active_seller:
             marketplace_obj = self.env['amazon.marketplace.ept']
@@ -629,7 +635,12 @@ class AmazonConfigSettings(models.TransientModel):
         """
         action = self.env.ref('amazon_ept.res_config_action_amazon_marketplace', False)
         result = action.read()[0] if action else {}
-        ctx = result.get('context', {}) and eval(result.get('context', {}))
+        ctx = result.get('context', {}) or {}
+        if isinstance(ctx, str):
+            try:
+                ctx = safe_eval(ctx)
+            except Exception:
+                ctx = {}
         active_seller = request.session['amz_seller_id']
         if active_seller:
             marketplace_obj = self.env['amazon.marketplace.ept']

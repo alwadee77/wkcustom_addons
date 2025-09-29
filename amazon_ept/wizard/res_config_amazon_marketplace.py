@@ -8,6 +8,7 @@ details.
 
 from odoo import models, fields, api, _
 from odoo.exceptions import UserError
+from odoo.tools.safe_eval import safe_eval
 
 AMAZON_MARKETPLACE_EPT = 'amazon.marketplace.ept'
 RES_COUNTRY = 'res.country'
@@ -1127,7 +1128,12 @@ class AmazonMarketplaceConfig(models.TransientModel):
             self.seller_id.amz_assign_sales_team_in_marketplaces(self.seller_id)
         action = self.env.ref('amazon_ept.action_amazon_configuration', False)
         result = action.read()[0] if action else {}
-        ctx = result.get('context', {}) and eval(result.get('context', {}))
+        ctx = result.get('context', {}) or {}
+        if isinstance(ctx, str):
+            try:
+                ctx = safe_eval(ctx)
+            except Exception:
+                ctx = {}
         ctx.update({'default_amz_seller_id': self.seller_id.id})
         result['context'] = ctx
         return True
